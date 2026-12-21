@@ -4,7 +4,7 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
   <meta name="theme-color" content="#0d1b31"/>
-  <meta name="description" content="Rollback Ally PDF — abrir, completar, firmar y compartir PDF directamente en tu dispositivo."/>
+  <meta name="description" content="Rollback Ally PDF — abrir, completar, firmar, unir y compartir PDF directamente en tu dispositivo."/>
   <meta name="apple-mobile-web-app-capable" content="yes"/>
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
   <meta name="apple-mobile-web-app-title" content="Rollback PDF"/>
@@ -35,6 +35,7 @@
       </section>
       <section class="toolstrip hidden" id="toolstrip" aria-label="Herramientas PDF">
         <button class="tool active" data-tool="move">☝️ <span>Ver</span></button>
+        <button id="mergeButton" class="tool" type="button">⊕ <span>Unir PDF</span></button>
         <button class="tool" data-tool="text">T <span>Texto</span></button>
         <button class="tool" data-tool="date">▦ <span>Fecha</span></button>
         <button class="tool" data-tool="check">✓ <span>Marca</span></button>
@@ -50,8 +51,11 @@
         </div>
         <p class="eyebrow">EDITOR DE DOCUMENTOS PDF</p>
         <h1>Tu PDF, firmado y listo.</h1>
-        <p class="intro">Abre un PDF, rellena sus campos, añade texto o tu firma y guarda una copia. Sin Adobe, sin cuenta y sin subir el archivo.</p>
-        <button id="heroOpen" class="button primary large">📂 Abrir un documento PDF</button>
+        <p class="intro">Abre, completa y firma documentos, o une varios PDF en uno solo. Sin Adobe, sin cuenta y sin subir archivos.</p>
+        <div class="welcome-actions">
+          <button id="heroOpen" class="button primary large" type="button">📂 Abrir un documento PDF</button>
+          <button id="heroMerge" class="button subtle large" type="button">⊕ Unir PDF</button>
+        </div>
         <p class="muted">El procesamiento se realiza en este dispositivo.</p>
         <div class="features"><span>✓ Firma manuscrita</span><span>✓ Formularios</span><span>✓ iPhone y Android</span></div>
       </section>
@@ -86,6 +90,27 @@
     </main>
   </div>
   <input id="fileInput" type="file" accept=".pdf,application/pdf" hidden/>
+
+  <dialog id="mergeDialog" aria-labelledby="mergeTitle">
+    <div class="dialog-body merge-body">
+      <h2 id="mergeTitle">Unir PDF</h2>
+      <p class="muted">Añade dos o más PDF y ordénalos como deseas que aparezcan en el documento final.</p>
+      <button id="mergeAdd" type="button" class="button subtle merge-add">＋ Añadir PDF</button>
+      <input id="mergeInput" type="file" accept=".pdf,application/pdf" multiple hidden>
+      <p id="mergeSummary" class="merge-summary" aria-live="polite">Ningún archivo seleccionado</p>
+      <ol id="mergeList" class="merge-list" aria-label="Orden de los archivos PDF"></ol>
+      <label for="mergeName">Nombre del documento final</label>
+      <input id="mergeName" type="text" value="documentos-unidos.pdf" maxlength="120" autocomplete="off" spellcheck="false">
+      <p class="muted">Los archivos no salen de tu dispositivo. Los campos de formulario quedarán fijos; no se conservan las firmas digitales criptográficas.</p>
+      <button id="mergeRun" class="button primary merge-run" type="button" disabled>Unir documentos</button>
+      <p id="mergeStatus" class="merge-status" role="status" aria-live="polite" hidden></p>
+      <div id="mergeResult" class="merge-result hidden">
+        <button id="mergeDownload" class="button primary" type="button">↓ Guardar PDF</button>
+        <button id="mergeShare" class="button subtle" type="button">↗ Compartir</button>
+      </div>
+      <div class="dialog-buttons"><button id="mergeClose" class="button subtle" type="button">Cerrar</button></div>
+    </div>
+  </dialog>
 
   <dialog id="textDialog">
     <form method="dialog" class="dialog-body" id="textForm">

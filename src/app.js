@@ -6,6 +6,7 @@ import {
   PDFTextField, PDFCheckBox, PDFDropdown, PDFRadioGroup, PDFOptionList,
 } from 'pdf-lib';
 import { exportFileName, safePosition } from './utils.js';
+import { initMergeDialog } from './merge-ui.js';
 import { captureSigningTime, drawTimedSignature } from './signing-timestamp.js';
 import { resizeSignatureStamp, MIN_SIGNATURE_SIZE, MAX_SIGNATURE_SIZE } from './signature-size.js';
 import { loadSavedSignature, saveSignature, deleteSavedSignature } from './signature-storage.js';
@@ -643,6 +644,7 @@ ui.zoomOut.addEventListener('click', async () => {
 ui.zoomIn.addEventListener('click', async () => {
   state.zoom = Math.min(3, state.zoom + .25); await renderPage();
 });
+initMergeDialog({ downloadFile });
 setTool('move');
 setBusy(false);
 if (import.meta.env.PROD && 'serviceWorker' in navigator && location.protocol === 'https:') {

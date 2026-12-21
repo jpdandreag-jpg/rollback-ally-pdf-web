@@ -1,7 +1,7 @@
 {
   "name": "rollback-ally-pdf-web",
   "private": true,
-  "version": "0.2.0",
+  "version": "0.2.6",
   "type": "module",
   "description": "Rollback Ally PDF: editor PDF local para empleados en iPhone y Android.",
   "scripts": {

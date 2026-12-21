@@ -1,5 +1,5 @@
 // Precaching is inserted by scripts/postbuild.mjs after the Vite build.
-const CACHE_NAME = 'rollback-ally-pdf-v025-wordmark-fixed';
+const CACHE_NAME = 'rollback-ally-pdf-v026-merge';
 const PRECACHE = __PRECACHE__;
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME)

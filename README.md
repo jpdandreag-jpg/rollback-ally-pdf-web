@@ -1,6 +1,6 @@
 # Rollback Ally PDF — Web
 
-Aplicación web instalable para abrir, editar, firmar, guardar y compartir PDFs desde iPhone, Android y computadoras.
+Aplicación web instalable para abrir, editar, firmar, unir, guardar y compartir PDFs desde iPhone, Android y computadoras.
 
 - **Sin Apple Developer Program ni suscripciones de Adobe** para estas funciones básicas.
 - Procesamiento del PDF **en el dispositivo**; no se envían documentos a servidores de la aplicación.
@@ -60,3 +60,11 @@ El cambio afecta solo esa firma del documento, no la imagen guardada para otros 
 El logo horizontal proporcionado por Rollback Ally se muestra en la bienvenida y en la cabecera de la aplicación (`public/rollback-ally-logo.png`). La imagen original incluye letras sobre fondo transparente. Se corrigió un error anterior que había sustituido los píxeles transparentes por bloques de color, recuperando las letras **rollback ally**. Se muestra sobre un fondo blanco en bienvenida y cabecera.
 
 **El icono instalable está pendiente de aprobación**: `public/icon.svg`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` y `manifest.webmanifest` no se modifican en esta actualización.
+
+## Unir PDF (web v0.2.6)
+
+- Toca **Unir PDF** desde la pantalla de inicio o las herramientas del lector.
+- Añade dos o más documentos (puedes repetir la selección) y cambia el orden con los botones de subir/bajar. Quita los archivos que no necesites.
+- Toca **Unir documentos** y, cuando termine, guarda o comparte el PDF resultante. Puedes cambiar su nombre.
+- Se copian las páginas sin rasterizarlas ni comprimirlas deliberadamente. Todo se procesa localmente, también en la PWA después de que se descarguen sus recursos para uso sin conexión.
+- Los formularios compatibles se aplanan para preservar los valores visibles; los archivos cifrados, con formularios XFA o con campos de firma digital se rechazan. No se preservan firmas criptográficas ni elementos de navegación del documento original como marcadores. Los originales permanecen intactos.
